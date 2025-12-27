@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-nano", "id": "nano", "top": -72, "left": -77.3, "attrs": {} },
+    { "type": "board-ds18b20", "id": "temp1", "top": -183.53, "left": 23.28, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -129.6,
+      "left": -154.15,
+      "rotate": 90,
+      "attrs": { "value": "4700" }
+    },
+    { "type": "wokwi-logic-analyzer", "id": "logic1", "top": -287.65, "left": 76.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "temp1:GND", "nano:GND.1", "black", [ "v19.2", "h86.4", "v124.8", "h-48" ] ],
+    [ "temp1:VCC", "nano:5V", "red", [ "v0", "h105.6", "v163.2", "h-96" ] ],
+    [ "r1:2", "nano:5V", "green", [ "h0", "v123.6", "h172.8" ] ],
+    [ "temp1:DQ", "nano:11", "green", [ "v28.8", "h-86.4" ] ],
+    [ "r1:1", "temp1:DQ", "green", [ "h105.6", "v19.2" ] ],
+    [ "logic1:D0", "temp1:DQ", "green", [ "h0" ] ],
+    [ "logic1:GND", "nano:GND.1", "black", [ "h0" ] ],
+    [ "nano:3", "logic1:D1", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
